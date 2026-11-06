@@ -7,35 +7,36 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="container">
+    <!-- main -->
+    <main class="container">
       <!-- Huvudbild -->
       <div class="image-container">
-        <img src="Bilder/Pannkakor.jpg" alt="Klassiska pannkakor" />
+        <img src="images/Pannkakor.jpg" alt="Klassiska pannkakor" />
       </div>
 
-      <!-- Header utan tid och portioner -->
-      <header>
+      <!-- Rubrik och beskrivning -->
+
+      <header class="recipe-header">
         <h1>Enkelt recept på pannkakor</h1>
         <p>Tunna, frasiga och perfekta för både vardag och helg.</p>
       </header>
-
       <!-- Receptinnehåll -->
-      <div class="recipe-content">
+      <article class="recipe-content">
         <!-- Ingredienser -->
-        <div class="card">
+        <section class="card">
           <h2>Ingredienser</h2>
           <ul class="ingredients-list">
-            <li><strong>2 1/2 dl</strong> vetemjöl</li>
-            <li><strong>1/2 tsk</strong> salt</li>
-            <li><strong>6 dl</strong> mjölk</li>
-            <li><strong>3</strong> ägg</li>
-            <li><strong>smör</strong> (till stekning)</li>
-            <li><strong>sylt, bär eller frukt</strong> till servering</li>
+            <li><a class="amount">2 1/2 dl</a> vetemjöl</li>
+            <li><a class="amount">1/2 tsk</a> salt</li>
+            <li><a class="amount">6 dl</a> mjölk</li>
+            <li><a class="amount">3</a> ägg</li>
+            <li><a class="amount">smör</a> (till stekning)</li>
+            <li><a class="amount">sylt, bär eller frukt</a> till servering</li>
           </ul>
-        </div>
+        </section>
 
         <!-- Instruktioner -->
-        <div class="card">
+        <section class="card">
           <h2>Så här gör du</h2>
           <ol>
             <li>Blanda mjöl och salt i en bunke.</li>
@@ -48,21 +49,23 @@
             </li>
             <li>Servera med sylt, bär eller frukt.</li>
           </ol>
-        </div>
+        </section>
 
         <!-- Serveringsförslag -->
-        <div class="card">
+        <section class="card">
           <h2>Serveringsförslag</h2>
           <div class="serving-suggestions">
             <!-- Bild 1 -->
             <div class="suggestion-img">
-              <img src="Bilder/Frukost%201.jpg" alt="Frukost 1" />
+              <img src="images/Frukost 1.jpg" alt="Frukost 1" />
             </div>
             <!-- Bild 2 -->
             <div class="suggestion-img">
-              <img src="Bilder/Frukost%202.jpg" alt="Frukost 2" />
+              <img src="images/Frukost 2.jpg" alt="Frukost 2" />
             </div>
-        </div>
-      </div>
+          </div>
+        </section>
+      </article>
+    </main>
   </body>
 </html>

@@ -1,161 +1,167 @@
+/* DESIGN TOKENS */
+/* DESIGN TOKENS */
 :root {
-    --primary-color: #800000; /* Maroon */
-    --text-color: #333;
-    --bg-color: #800000; /* Maroon för sidans bakgrund */
-    --card-bg: #ffffff;
+  /* Färger */
+  --color-primary: #800000; /* Maroon */
+  --color-bg-page: #6d0000; /* Mörkare röd för bakgrund */
+  --color-bg-card: #ffffff;
+  --color-text-main: #333333;
+
+  /* Avstånd (Spacing i rem) */
+  --space-sm: 0.5rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 2.5rem;
+
+  /* Radie och Skuggor */
+  --border-radius: 0.75rem;
+  --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.2);
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #6d0000;
-    color: var(--text-color);
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  font-size: 1rem;
 }
 
-/* Container för att centrera innehållet */
+/* Container */
 .container {
-    max-width: 1100px; 
-    margin: 0 auto;
-    padding: 20px 30px 40px;
+  max-width: 68.75rem;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-xl);
 }
 
-/* Header */
-header {
-    text-align: center;
-    padding: 40px 20px;
-    background-color: var(--card-bg);
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
-    margin-bottom: 30px;
-}
-
-h1 {
-    margin: 0;
-    font-size: 2.5rem;
-    color: var(--primary-color);
-}
-
-/* Huvudinnehåll - Flexbox för att stapla elementen vertikalt */
-.recipe-content {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-/* Ingredienser och Instruktioner Kort */
-.card {
-    background-color: var(--card-bg);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-}
-
-h2 {
-    border-bottom: 2px solid var(--primary-color);
-    padding-bottom: 10px;
-    margin-top: 0;
-}
-
-ul, ol {
-    padding-left: 20px;
-}
-
-li {
-    margin-bottom: 15px;
-}
-
-.ingredients-list li {
-    list-style-type: none;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
-}
-
-.ingredients-list li::before {
-    content: '🥞';
-    margin-right: 10px;
-}
-
-/* Bild-platshållare Huvudbild */
+/* Huvudbild */
 .image-container {
-    width: 100%;
-    max-width: 1280px;
-    height: 500px;
-    background-color: #800000;
-    border-radius: 12px;
-    margin: 0 auto 30px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  width: 100%;
+  height: 31.25rem;
+  background-color: var(--color-primary);
+  border-radius: var(--border-radius);
+  margin: var(--space-lg) auto;
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
 }
 
 .image-container img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-    background-color: #800000;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Serveringsförslag - Bilder bredvid varandra */
+/* Header / Rubrik */
+.recipe-header {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  margin-bottom: var(--space-lg);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: var(--color-primary);
+}
+
+h2 {
+  color: var(--color-primary);
+  border-bottom: 0.125rem solid var(--color-primary);
+  padding-bottom: var(--space-sm);
+  margin-top: 0;
+}
+
+/* Layout för korten (Flexbox) */
+.recipe-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Kort (Ingredienser, Instruktioner, Serveringsförslag) */
+.card {
+  background-color: var(--color-bg-card);
+  padding: var(--space-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+ul.ingredients-list,
+ol {
+  padding-left: var(--space-md);
+}
+
+li {
+  margin-bottom: var(--space-sm);
+}
+
+.ingredients-list li {
+  list-style-type: none;
+  border-bottom: 0.0625rem solid #eee;
+  padding-bottom: var(--space-sm);
+}
+
+.ingredients-list li::before {
+  content: "🥞";
+  margin-right: var(--space-sm);
+}
+
+/* Semantisk styling för mängden i ingredienslistan */
+.amount {
+  font-weight: bold;
+}
+
+/* Serveringsförslag (Flexbox rad) */
 .serving-suggestions {
-    display: flex;
-    gap: 20px;
-    margin-top: 15px;
-    justify-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .suggestion-img {
-    flex: 1 1 280px;
-    max-width: 580px;
-    width: 100%;
-    aspect-ratio: 580 / 467;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-    background-color: #800000;
+  flex: 1 1 17.5rem;
+  max-width: 36.25rem;
+  width: 100%;
+  aspect-ratio: 580 / 467;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+  background-color: var(--color-primary);
 }
 
 .suggestion-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Responsiv design för mobiler */
-@media (max-width: 768px) {
-    h1 {
-        font-size: 2rem;
-    }
+@media (max-width: 48rem) {
+  h1 {
+    font-size: 2rem;
+  }
 
-    .container {
-        padding: 10px 12px 20px;
-    }
+  .container {
+    padding: var(--space-sm) var(--space-sm) var(--space-md);
+  }
 
-    .card {
-        padding: 20px;
-    }
+  .card {
+    padding: var(--space-md);
+  }
 
-    .image-container {
-        width: 100%;
-        max-width: 1280px;
-        height: auto;
-        aspect-ratio: 1280 / 500;
-    }
+  .serving-suggestions {
+    flex-direction: column;
+  }
 
-    /* Stapla bilderna för serveringsförslag på mobil */
-    .serving-suggestions {
-        flex-direction: column;
-    }
-
-    .suggestion-img {
-        width: 100%;
-        max-width: 580px;
-        aspect-ratio: 580 / 467;
-        margin: 0 auto;
-    }
+  .suggestion-img {
+    margin: 0 auto;
+  }
 }
