@@ -547,3 +547,156 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* DELA RECEPT */
+.form-page {
+  width: min(100% - 2rem, 42rem);
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+.form-intro {
+  margin-bottom: var(--space-lg);
+}
+
+.form-intro h1 {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.recipe-form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.form-section {
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1px solid #e6ddd5;
+  border-radius: var(--border-radius);
+  background-color: var(--color-bg-card);
+}
+
+.form-section legend {
+  padding: 0 0.4rem;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: var(--space-md);
+}
+
+.form-section > .form-field:last-child,
+.form-section > .form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-field label {
+  font-weight: 700;
+}
+
+.form-field label span {
+  color: var(--color-primary);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b9aea5;
+  border-radius: 0.35rem;
+  background-color: #fff;
+  color: var(--color-text-main);
+  font: inherit;
+}
+
+.form-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 0.1875rem solid #b46b3c;
+  outline-offset: 0.1rem;
+}
+
+.form-field :is(input, select, textarea):user-invalid {
+  border-color: #b42318;
+}
+
+.field-error {
+  display: none;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+#email:user-invalid + .field-error {
+  display: block;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.difficulty-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.difficulty-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.difficulty-options input {
+  accent-color: var(--color-primary);
+}
+
+.form-submit {
+  justify-self: start;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.form-submit:hover {
+  background-color: #5f0000;
+}
+
+.form-submit:focus-visible {
+  outline: 0.1875rem solid #b46b3c;
+  outline-offset: 0.2rem;
+}
+
+@media (max-width: 30rem) {
+  .form-page {
+    padding: var(--space-lg) 0;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .difficulty-options {
+    gap: var(--space-md);
+  }
+}

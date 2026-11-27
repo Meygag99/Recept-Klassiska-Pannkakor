@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dela ditt favoritrecept med andra." />
+    <title>Dela recept | Mina recept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <a class="site-logo" href="index.html">Mina recept</a>
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <a href="index.html">Startsida</a>
+        <a href="pannkakor.html">Recept</a>
+        <a class="share-link" href="dela-recept.html" aria-current="page">
+          Dela recept
+        </a>
+      </nav>
+    </header>
+
+    <main class="form-page">
+      <header class="form-intro">
+        <h1>Dela ditt recept</h1>
+      </header>
+
+      <form class="recipe-form" action="dela-recept.html" method="get">
+        <fieldset class="form-section">
+          <legend>Om receptet</legend>
+
+          <div class="form-field">
+            <label for="recipe-name"
+              >Receptets namn <span aria-hidden="true">*</span></label
+            >
+            <input id="recipe-name" name="recipe-name" type="text" required />
+          </div>
+
+          <div class="form-field">
+            <label for="category">Kategori</label>
+            <select id="category" name="category">
+              <option value="">Välj kategori</option>
+              <option value="frukost">Frukost</option>
+              <option value="middag">Middag</option>
+              <option value="efterratt">Efterrätt</option>
+              <option value="fika">Fika</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="duration">Tid i minuter</label>
+              <input id="duration" name="duration" type="number" min="1" />
+            </div>
+            <div class="form-field">
+              <label for="servings">Antal portioner</label>
+              <input id="servings" name="servings" type="number" min="1" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Svårighetsgrad</legend>
+          <div class="difficulty-options">
+            <label
+              ><input type="radio" name="difficulty" value="latt" /> Lätt</label
+            >
+            <label
+              ><input type="radio" name="difficulty" value="medel" />
+              Medel</label
+            >
+            <label
+              ><input type="radio" name="difficulty" value="svar" /> Svår</label
+            >
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Receptet</legend>
+          <div class="form-field">
+            <label for="ingredients"
+              >Ingredienser <span aria-hidden="true">*</span></label
+            >
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+          <div class="form-field">
+            <label for="instructions"
+              >Gör så här <span aria-hidden="true">*</span></label
+            >
+            <textarea
+              id="instructions"
+              name="instructions"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Om dig</legend>
+          <div class="form-field">
+            <label for="your-name">Ditt namn</label>
+            <input id="your-name" name="your-name" type="text" />
+          </div>
+          <div class="form-field">
+            <label for="email">E-post <span aria-hidden="true">*</span></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+              required
+            />
+            <span class="field-error" id="email-error">
+              Ange en giltig e-postadress
+            </span>
+          </div>
+        </fieldset>
+
+        <button class="form-submit" type="submit">Skicka recept</button>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-about">
+        <a class="site-logo" href="index.html">Mina recept</a>
+        <p>Enkla recept för vardag och helg.</p>
+      </div>
+      <nav class="footer-links" aria-label="Fler länkar">
+        <a href="#">Om sajten</a>
+        <p>Fler recept</p>
+        <a href="pannkakor.html">Recept</a>
+        <a href="index.html">Startsida</a>
+      </nav>
+      <p class="footer-credit">© 2026</p>
+    </footer>
+    <script>
+      if (window.location.search) {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.hash,
+        );
+      }
+    </script>
+  </body>
+</html>
