@@ -1,126 +1,165 @@
-/* DESIGN TOKENS */
-/* DESIGN TOKENS */
+/* Grundläggande stil */
+/* =========================================
+    RESET & VARIABLER (Design Tokens)
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  /* Färger */
-  --color-primary: #800000; /* Maroon */
-  --color-bg-page: #6d0000; /* Mörkare röd för bakgrund */
+  --color-primary: #800000;
+  --color-bg-page: #6d0000;
   --color-bg-card: #ffffff;
   --color-text-main: #333333;
 
-  /* Avstånd (Spacing i rem) */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
   --space-sm: 0.5rem;
   --space-md: 1.25rem;
   --space-lg: 2rem;
   --space-xl: 2.5rem;
 
-  /* Radie och Skuggor */
   --border-radius: 0.75rem;
-  --box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.2);
 }
+
+/* =========================================
+    TYPOGRAFI & GRUNDSTIL
+   ========================================= */
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   background-color: var(--color-bg-page);
   color: var(--color-text-main);
-  margin: 0;
-  padding: 0;
   line-height: 1.6;
-  font-size: 1rem;
 }
 
-/* Container */
+:where(h1, h2, h3) {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
+
+h2 {
+  border-bottom: 0.125rem solid var(--color-primary);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   LAYOUT & STRUKTUR
+   ========================================= */
+
 .container {
   max-width: 68.75rem;
   margin: 0 auto;
   padding: var(--space-md) var(--space-lg) var(--space-xl);
 }
 
-/* Huvudbild */
-.image-container {
-  width: 100%;
-  height: 31.25rem;
-  background-color: var(--color-primary);
-  border-radius: var(--border-radius);
-  margin: var(--space-lg) auto;
-  overflow: hidden;
-  box-shadow: var(--box-shadow);
-}
-
-.image-container img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Header / Rubrik */
-.recipe-header {
-  text-align: center;
-  padding: var(--space-xl) var(--space-md);
-  background-color: var(--color-bg-card);
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  margin-bottom: var(--space-lg);
-}
-
-h1 {
-  margin: 0;
-  font-size: 2.5rem;
-  color: var(--color-primary);
-}
-
-h2 {
-  color: var(--color-primary);
-  border-bottom: 0.125rem solid var(--color-primary);
-  padding-bottom: var(--space-sm);
-  margin-top: 0;
-}
-
-/* Layout för korten (Flexbox) */
 .recipe-content {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
 }
 
-/* Kort (Ingredienser, Instruktioner, Serveringsförslag) */
+/* =========================================
+    KOMPONENTER (Kort, listor, bilder)
+   ========================================= */
+
+.image-container {
+  height: 31.25rem;
+  background-color: var(--color-primary);
+  border-radius: var(--border-radius);
+  margin: var(--space-lg) auto;
+  overflow: hidden;
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.recipe-header {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-lg);
+
+  & h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+  }
+}
+
 .card {
   background-color: var(--color-bg-card);
   padding: var(--space-lg);
   border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
 }
 
-ul.ingredients-list,
-ol {
+.ingredients-list,
+.instructions-list {
   padding-left: var(--space-md);
 }
 
-li {
+.ingredients-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Interaktivitet via pseudo-klasser fångar nu li-taggen direkt */
+.ingredients-list li {
+  border-bottom: 0.0625rem solid #eee;
+  padding: var(--space-sm) 0;
+  transition: all 0.3s ease;
+
+  & label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+  }
+
+  &:hover {
+    background-color: #f9f9f9;
+    padding-left: var(--space-sm);
+  }
+
+  &:has(input[type="checkbox"]:checked) {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  & input[type="checkbox"]:focus-visible {
+    outline: 0.1875rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+  }
+}
+
+.instructions-list li {
   margin-bottom: var(--space-sm);
 }
 
-.ingredients-list li {
-  list-style-type: none;
-  border-bottom: 0.0625rem solid #eee;
-  padding-bottom: var(--space-sm);
-}
-
-.ingredients-list li::before {
-  content: "🥞";
-  margin-right: var(--space-sm);
-}
-
-/* Semantisk styling för mängden i ingredienslistan */
 .amount {
   font-weight: bold;
+  color: var(--color-primary);
 }
 
-/* Serveringsförslag (Flexbox rad) */
 .serving-suggestions {
   display: flex;
   gap: var(--space-md);
-  margin-top: var(--space-md);
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -132,20 +171,21 @@ li {
   aspect-ratio: 580 / 467;
   border-radius: var(--border-radius);
   overflow: hidden;
-  box-shadow: var(--box-shadow);
   background-color: var(--color-primary);
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
-.suggestion-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* =========================================
+    MOBILANPASSNING 
+   ========================================= */
 
-/* Responsiv design för mobiler */
 @media (max-width: 48rem) {
-  h1 {
+  .recipe-header h1 {
     font-size: 2rem;
   }
 
@@ -159,9 +199,5 @@ li {
 
   .serving-suggestions {
     flex-direction: column;
-  }
-
-  .suggestion-img {
-    margin: 0 auto;
   }
 }
