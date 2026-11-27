@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Enkla recept på pannkakor och andra favoriter."
+    />
+    <title>Mina recept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <a class="site-logo" href="index.html">Mina recept</a>
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <a href="pannkakor.html">Recept</a>
+        <a href="#">Om sajten</a>
+        <a class="share-link" href="dela-recept.html">Dela recept</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <img
+          src="images/Baking.jpg"
+          alt="Nygräddade pannkakor"
+          class="home-hero-image"
+        />
+        <div class="home-hero-content">
+          <p class="eyebrow">Gott, enkelt och hemlagat</p>
+          <h1 id="hero-title">Vardagsfavoriter för alla</h1>
+          <p>Enkla recept som gör varje måltid lite godare.</p>
+          <a class="hero-button" href="#recept">Hitta ditt nästa recept</a>
+        </div>
+      </section>
+
+      <section class="home-content" id="recept" aria-label="Recept">
+        <div
+          class="category-links"
+          role="radiogroup"
+          aria-label="Filtrera receptkategorier"
+        >
+          <label>
+            <input type="radio" name="category" value="alla" checked />
+            Alla
+          </label>
+          <label>
+            <input type="radio" name="category" value="frukost" />
+            Frukost
+          </label>
+          <label>
+            <input type="radio" name="category" value="middag" />
+            Middag
+          </label>
+          <label>
+            <input type="radio" name="category" value="efterratt" />
+            Efterrätt
+          </label>
+          <label>
+            <input type="radio" name="category" value="fika" />
+            Fika
+          </label>
+        </div>
+
+        <h2 class="recipe-section-title">Recept</h2>
+        <div class="recipe-grid">
+          <a class="recipe-tile" href="pannkakor.html" data-category="frukost">
+            <div class="recipe-tile-image">
+              <img src="images/Pannkakor.jpg" alt="Nygräddade pannkakor" />
+            </div>
+            <div class="recipe-tile-info">
+              <h2>Pannkakor med bär</h2>
+              <p>30 min</p>
+            </div>
+          </a>
+          <a class="recipe-tile" href="pannkakor.html" data-category="middag">
+            <div class="recipe-tile-image">
+              <img
+                src="images/Spaghetti och Köttfärssås.jpg"
+                alt="Spaghetti och Köttfärssås"
+              />
+            </div>
+            <div class="recipe-tile-info">
+              <h2>Spaghetti och Köttfärssås</h2>
+              <p>45 min</p>
+            </div>
+          </a>
+          <a
+            class="recipe-tile"
+            href="pannkakor.html"
+            data-category="efterratt"
+          >
+            <div class="recipe-tile-image">
+              <img
+                src="images/ChokladGlass med Jordgubbar.jpg"
+                alt="Chokladglass med jordgubbar"
+              />
+            </div>
+            <div class="recipe-tile-info">
+              <h2>Chokladglass med jordgubbar</h2>
+              <p>15 min</p>
+            </div>
+          </a>
+          <a class="recipe-tile" href="pannkakor.html" data-category="fika">
+            <div class="recipe-tile-image">
+              <img src="images/Fika.jpg" alt="Fika med kaffe och bullar" />
+            </div>
+            <div class="recipe-tile-info">
+              <h2>Fika med kaffe och bullar</h2>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-about">
+        <a class="site-logo" href="index.html">Mina recept</a>
+        <p>Enkla recept för vardag och helg.</p>
+      </div>
+      <nav class="footer-links" aria-label="Fler länkar">
+        <a href="#">Om sajten</a>
+        <p>Fler recept</p>
+        <a href="#">Frukost</a>
+        <a href="#">Middag</a>
+        <a href="#">Efterrätt</a>
+        <a href="#">Fika</a>
+      </nav>
+      <p class="footer-credit">© 2026 Hamse Meygag</p>
+    </footer>
+  </body>
+</html>
